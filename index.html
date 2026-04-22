@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>语文老师大逃亡：作业山突围</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="top-board" aria-label="游戏状态">
+      <div class="score-card">
+        <span>批改分</span>
+        <strong id="scoreText">0</strong>
+      </div>
+      <div class="score-card">
+        <span>最高分</span>
+        <strong id="bestText">0</strong>
+      </div>
+      <div class="status-note" id="stateText">备课铃已响</div>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="静音开关" title="静音开关">♪</button>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="暂停游戏" title="暂停游戏">Ⅱ</button>
+    </section>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="游戏画面"></canvas>
+      <div class="combo-pop" id="comboPop"></div>
+    </div>
+
+    <section class="overlay show" id="startPanel">
+      <div class="paper-stack">
+        <p class="sticker">办公室解压专用</p>
+        <h1>语文老师大逃亡</h1>
+        <h2>作业山突围</h2>
+        <p class="intro">抱紧作业本，冲出消息弹窗、公开课通知和“的地得”弹幕。今天的目标：活着下班。</p>
+        <div class="button-row">
+          <button class="main-btn" id="startBtn" type="button">开始突围</button>
+          <button class="sub-btn" id="helpBtn" type="button">玩法说明</button>
+        </div>
+        <p class="tiny-tip">键盘方向键 / 空格，手机滑动操作</p>
+      </div>
+    </section>
+
+    <section class="overlay" id="helpPanel">
+      <div class="note-card">
+        <h2>备课便签</h2>
+        <ul>
+          <li>左 / 右：切换跑道，躲开作业山和通知牌。</li>
+          <li>上 / 空格：跳跃，跨过低矮烦恼。</li>
+          <li>下：下滑，钻过消息弹幕和病句旋风。</li>
+          <li>收集保温杯、咖啡、红笔风暴、双休券和表扬小纸条。</li>
+          <li>连续躲避会提高倍率，越跑越疯，分数越香。</li>
+        </ul>
+        <button class="main-btn" id="closeHelpBtn" type="button">收到，继续批改</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="gameOverPanel">
+      <div class="result-card">
+        <p class="sticker red">期末总结</p>
+        <h2 id="rankText">语文组战神</h2>
+        <p class="final-line" id="summaryText">红笔一响，作业退场。</p>
+        <div class="result-grid">
+          <div><span>本局得分</span><strong id="finalScore">0</strong></div>
+          <div><span>突围距离</span><strong id="finalDistance">0米</strong></div>
+          <div><span>续命道具</span><strong id="finalItems">0个</strong></div>
+          <div><span>最高纪录</span><strong id="finalBest">0</strong></div>
+        </div>
+        <div class="button-row">
+          <button class="main-btn" id="restartBtn" type="button">再来一局</button>
+          <button class="sub-btn" id="homeBtn" type="button">回到首页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
